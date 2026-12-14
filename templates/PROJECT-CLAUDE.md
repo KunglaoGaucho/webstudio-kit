@@ -1,4 +1,4 @@
-@~/meu-web-studio-kit/CLAUDE-WEB-RULES.md
+@/Users/kunglaogaucho/meu-web-studio-kit/CLAUDE-WEB-RULES.md
 
 # Contexto Deste Projeto
 - **Nome / Cliente**: [Preencher nome e nicho]

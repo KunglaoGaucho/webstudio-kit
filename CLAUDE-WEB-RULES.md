@@ -32,3 +32,15 @@ Os projetos serão hospedados com custo mínimo em **AWS S3 + CloudFront** (ou *
 ### Fronteira Estrita (O que NÃO fazer):
 - **NÃO gere** Terraform, CDK, CloudFormation, SAM, Dockerfile ou pipelines CI/CD, a menos que solicitado explicitamente no prompt.
 - **NÃO instale** `aws-sdk` no frontend; toda comunicação externa ocorre via HTTPS `fetch` com a API.
+
+## 4. Regras Rígidas de Código, Autoria e Git
+- **ZERO comentários por padrão**: NÃO escreva comentários no código (`// ...`, `{/* ... */}`, `<!-- ... -->`, docstrings ou comentários explicando o óbvio). A ÚNICA exceção permitida é um comentário curto e objetivo para explicar a correção de um bug complexo quando a solução não fica clara apenas lendo o código.
+- **ZERO rastros ou assinaturas de IA**: NÃO inclua comentários ocultos, marca d'água, assinatura, rodapé, metadados, commits ou menções dizendo que o código foi feito, gerado ou auxiliado por IA/Claude.
+- **PROIBIDO commitar no Git**: você NUNCA deve rodar `git commit`, `git push`, `git tag`, `git merge`, `git rebase` ou criar commits por conta própria. Apenas o usuário faz commits e push no GitHub. Você pode ler `git status` ou `git diff` quando necessário para entender o contexto, mas o controle de versão é 100% do usuário.
+- **Registro obrigatório de erros corrigidos**: sempre que o usuário corrigir um erro ou comportamento indesejado seu, ative a skill `mistake-ledger` e registre a regra em `skills/mistake-ledger/ledger.md` dentro do diretório do kit para nunca mais repetir.
+
+## 5. Base de LGPD, Privacidade e Termos (Templates com Placeholders)
+- **Presença obrigatória em todo site**: todo projeto deve incluir páginas ou seções dedicadas a **Política de Privacidade (LGPD)** e **Termos de Uso**, acessíveis a partir do rodapé (`<footer>`).
+- **Apenas placeholders na geração inicial**: NUNCA invente razão social, nome fantasia definitivo, CNPJ, endereço, canal de contato do responsável/encarregado (DPO), prazo de retenção, cookies específicos ou detalhes de armazenamento/processamento de dados se não tiverem sido informados. Use marcadores explícitos no texto visível, como `[NOME_RESPONSAVEL]`, `[CPF_OU_CNPJ]`, `[EMAIL_CONTATO]`, `[ARMAZENAMENTO_DADOS]` (ex.: `[ARMAZENAMENTO_DADOS: AWS S3 / DynamoDB / provedor de formulário]`) e `[DATA_ATUALIZACAO]`.
+- **Preenchimento guiado**: preencha ou ajuste os placeholders apenas quando o usuário fornecer os dados reais durante a construção ou na revisão final antes do deploy.
+- **Respeito à regra de zero comentários**: escreva os placeholders como texto/marcadores no template da página/documento, NÃO como comentários de código (`<!-- ... -->` ou `// ...`).
